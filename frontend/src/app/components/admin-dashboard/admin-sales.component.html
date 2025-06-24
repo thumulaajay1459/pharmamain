@@ -1,0 +1,44 @@
+```html
+<div class="admin-sales-container">
+  <h2>Total Sales Report</h2>
+  <div *ngIf="loading">Loading sales data...</div>
+  <div *ngIf="error">{{ error }}</div>
+  <div *ngIf="!loading && !error">
+    <table *ngIf="sales.length > 0">
+      <thead>
+        <tr>
+          <th>Drug Name</th>
+          <th>Supplier</th>
+          <th>Cost Price (₹)</th>
+          <th>Sale Price (₹)</th>
+          <th>Quantity</th>
+          <th>Total Sale (₹)</th>
+          <th>Profit (₹)</th>
+          <th>Order Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of sales">
+          <td>{{ s.DrugName }}</td>
+          <td>{{ s.SupplierName }}</td>
+          <td>₹{{ s.Price | number:'1.2-2' }}</td>
+          <td>₹{{ s.SalePrice | number:'1.2-2' }}</td>
+          <td>{{ s.Quantity }}</td>
+          <td>₹{{ s.TotalSale | number:'1.2-2' }}</td>
+          <td>₹{{ s.Profit | number:'1.2-2' }}</td>
+          <td>{{ s.OrderDate | date:'yyyy-MM-dd HH:mm' }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5"><b>Totals</b></td>
+          <td>₹{{ totalActualPrice | number:'1.2-2' }}</td>
+          <td>₹{{ totalProfit | number:'1.2-2' }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+    <div *ngIf="sales.length === 0">No sales data available.</div>
+  </div>
+</div>
+```

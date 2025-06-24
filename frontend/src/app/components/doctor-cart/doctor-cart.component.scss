@@ -1,0 +1,124 @@
+.cart-page-container {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  padding: 2rem 1.5rem;
+  margin: 2rem auto;
+  max-width: 900px;
+}
+.cart-page-container h2 {
+  color: #1976d2;
+  margin-bottom: 1.2rem;
+  font-size: 1.4rem;
+}
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  background: #fafbfc;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+}
+.cart-table th, .cart-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+.cart-table th {
+  background: #e3f2fd;
+  color: #1565c0;
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 2px solid #bbdefb;
+}
+.cart-table tr:nth-child(even) {
+  background: #f5faff;
+}
+.cart-table tr:hover {
+  background: #e3f2fd;
+}
+.cart-table td {
+  color: #333;
+  font-size: 1.05rem;
+  padding: 0.75rem 1rem;
+}
+input[type="number"] {
+  width: 60px;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #bdbdbd;
+  border-radius: 4px;
+  font-size: 1rem;
+  text-align: center;
+}
+button {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover:not(:disabled) {
+  background: #b71c1c;
+}
+.order-btn {
+  background: #388e3c;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 1.2rem;
+  box-shadow: 0 2px 8px rgba(56, 142, 60, 0.08);
+  transition: background 0.2s;
+  width: 100%;
+}
+.order-btn:hover:not(:disabled) {
+  background: #1565c0;
+}
+.success-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  color: #388e3c;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0 1rem 0;
+  box-shadow: 0 2px 8px rgba(56, 142, 60, 0.08);
+  transition: all 0.3s;
+}
+.empty-cart {
+  color: #888;
+  text-align: center;
+  margin: 2rem 0;
+  font-size: 1.1rem;
+}
+.cart-total-highlight {
+  background: #fffde7;
+  color: #f9a825;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(249, 168, 37, 0.08);
+  padding: 0.5rem 1rem;
+  text-align: right;
+  letter-spacing: 0.5px;
+}
+@media (max-width: 768px) {
+  .cart-page-container {
+    padding: 1rem 0.5rem;
+  }
+  .cart-table th, .cart-table td {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.95rem;
+  }
+}

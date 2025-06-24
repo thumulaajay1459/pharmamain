@@ -1,0 +1,47 @@
+<div class="cart-page-container">
+  <h2>My Cart</h2>
+  <table *ngIf="cart.length > 0" class="cart-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of cart">
+        <td>{{ item.name }}</td>
+        <td>
+          <input type="number" min="1" [max]="item.quantity" [(ngModel)]="item.orderQuantity" (change)="updateCartQuantity(item.id, item.orderQuantity)" style="width: 60px;" />
+        </td>
+        <td>₹{{ item.price | number:'1.2-2' }}</td>
+        <td>₹{{ (item.price * item.orderQuantity) | number:'1.2-2' }}</td>
+        <td>
+          <button (click)="removeFromCart(item.id)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3" style="text-align:right;font-weight:bold;">Total:</td>
+        <td colspan="2" class="cart-total-highlight">₹{{ getCartTotal() | number:'1.2-2' }}</td>
+      </tr>
+    </tfoot>
+  </table>
+  <div *ngIf="cart.length === 0">Your cart is empty.</div>
+  <div *ngIf="cart.length > 0">
+    <button (click)="placeOrder()" class="order-btn" [disabled]="hasInvalidQuantity()">
+      Order
+    </button>
+  </div>
+  <div *ngIf="successMessage" class="success-message">
+    <i class="material-icons" style="vertical-align: middle; color: #388e3c; font-size: 1.5rem;">check_circle</i>
+    <span style="margin-left: 0.5rem; font-weight: 600; color: #388e3c;">{{ successMessage }}</span>
+  </div>
+  <div *ngIf="errorMessage" class="error-message">
+    <i class="material-icons" style="vertical-align: middle; color: #d32f2f; font-size: 1.5rem;">error</i>
+    <span style="margin-left: 0.5rem; font-weight: 600; color: #d32f2f;">{{ errorMessage }}</span>
+  </div>
+</div>

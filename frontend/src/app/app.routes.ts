@@ -1,0 +1,46 @@
+import { Routes } from '@angular/router';
+import { LoginComponent } from './components/login/login.component';
+import { RegisterComponent } from './components/register/register.component';
+import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard.component';
+import { DoctorDashboardComponent } from './components/doctor-dashboard/doctor-dashboard.component';
+import { SupplierDashboardComponent } from './components/supplier-dashboard/supplier-dashboard.component';
+import { SupplierDrugsComponent } from './components/supplier-drugs/supplier-drugs.component';
+import { OrdersComponent } from './components/supplier-dashboard/orders.component';
+import { AnalyticsComponent } from './components/supplier-dashboard/analytics.component';
+import { DrugRequestsComponent } from './components/supplier-dashboard/drug-requests.component';
+import { DoctorOrdersComponent } from './components/doctor-dashboard/doctor-orders.component';
+import { DoctorRequestMedicineComponent } from './components/doctor-dashboard/doctor-request-medicine.component';
+import { DoctorAnalyticsComponent } from './components/doctor-dashboard/doctor-analytics.component';
+import { DoctorsComponent } from './components/admin-dashboard/doctors.component';
+import { SuppliersComponent } from './components/admin-dashboard/suppliers.component';
+import { SalesComponent } from './components/admin-dashboard/sales.component';
+import { RequestsComponent } from './components/admin-dashboard/requests.component';
+import { RegisterDoctorComponent } from './components/admin-dashboard/register-doctor.component';
+import { RegisterSupplierComponent } from './components/admin-dashboard/register-supplier.component';
+import { DoctorCartComponent } from './components/doctor-cart/doctor-cart.component';
+import { DoctorOrdersSummaryComponent } from './components/admin-dashboard/doctor-orders-summary.component';
+
+export const routes: Routes = [
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'admin-dashboard', component: AdminDashboardComponent },
+  { path: 'doctor-dashboard', component: DoctorDashboardComponent },
+  { path: 'supplier-dashboard', component: SupplierDashboardComponent },
+  { path: 'supplier-drugs', component: SupplierDrugsComponent },
+  { path: 'supplier-orders', component: OrdersComponent },
+  { path: 'supplier-analytics', component: AnalyticsComponent },
+  { path: 'supplier-drug-requests', component: DrugRequestsComponent },
+  { path: 'doctor-orders', component: DoctorOrdersComponent },
+  { path: 'doctor-request-medicine', component: DoctorRequestMedicineComponent },
+  { path: 'doctor-analytics', component: DoctorAnalyticsComponent },
+  { path: 'admin-dashboard/doctors', component: DoctorsComponent },
+  { path: 'admin-dashboard/suppliers', component: SuppliersComponent },
+  { path: 'admin-dashboard/sales', component: SalesComponent },
+  { path: 'admin-dashboard/requests', component: RequestsComponent },
+  { path: 'admin-dashboard/register-doctor', component: RegisterDoctorComponent },
+  { path: 'admin-dashboard/register-supplier', component: RegisterSupplierComponent },
+  { path: 'cart', component: DoctorCartComponent },
+  { path: 'admin-dashboard/doctor-orders-summary', component: DoctorOrdersSummaryComponent },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '**', redirectTo: 'login' }
+];

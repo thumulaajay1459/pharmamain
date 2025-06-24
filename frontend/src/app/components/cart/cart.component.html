@@ -1,0 +1,27 @@
+<div class="cart-page-container">
+  <h2>My Cart</h2>
+  <button (click)="goBack()" class="back-btn">&larr; Back to Dashboard</button>
+  <div *ngIf="!isDoctor || cart.length === 0" class="empty-cart">No items in the cart.</div>
+  <div *ngIf="isDoctor && cart.length > 0">
+    <ul class="cart-list">
+      <li *ngFor="let item of cart" class="cart-list-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">{{ item.name }}</div>
+          <div class="cart-item-details">
+            <span>Price: ₹{{ item.price | number:'1.2-2' }}</span>
+            <span>Available: {{ item.quantity }}</span>
+          </div>
+        </div>
+        <div class="cart-item-actions">
+          <input type="number" min="1" [max]="item.quantity" [(ngModel)]="item.orderQuantity" (change)="updateCartQuantity(item.id, item.orderQuantity)" />
+          <span>Subtotal: ₹{{ item.price * item.orderQuantity | number:'1.2-2' }}</span>
+          <button (click)="removeFromCart(item.id)">Remove</button>
+        </div>
+      </li>
+    </ul>
+    <div class="cart-total">
+      <strong>Total: ₹{{ getCartTotal() | number:'1.2-2' }}</strong>
+    </div>
+    <button (click)="placeOrder()" class="place-order-btn">Place Order</button>
+  </div>
+</div>

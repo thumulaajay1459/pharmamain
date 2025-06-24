@@ -1,0 +1,45 @@
+.list-container {
+  padding: 32px;
+}
+
+.doctors-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.doctors-table th,
+.doctors-table td {
+  padding: 0.85rem 1.2rem;
+  text-align: left;
+}
+
+.doctors-table th {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+.doctors-table tr {
+  background: #f8fafc;
+  transition: background 0.2s;
+}
+
+.doctors-table tr:hover {
+  background: #e3f2fd;
+}
+
+.doctors-table td {
+  font-size: 1.05rem;
+  color: #333;
+}
+
+.error {
+  color: #d32f2f;
+  margin-top: 16px;
+}

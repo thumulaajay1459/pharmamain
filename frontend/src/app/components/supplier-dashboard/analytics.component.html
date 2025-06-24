@@ -1,0 +1,27 @@
+<div class="analytics-container">
+  <h2>Sales Analytics</h2>
+  <div *ngIf="loading">Loading analytics...</div>
+  <div *ngIf="error">{{ error }}</div>
+  <div *ngIf="!loading && !error">
+    <table *ngIf="sales.length > 0">
+      <thead>
+        <tr>
+          <th>Drug Name</th>
+          <th>Quantity Sold</th>
+          <th>Total Sales (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of sales">
+          <td>{{ item.DrugName }}</td>
+          <td>{{ item.QuantitySold }}</td>
+          <td>₹{{ item.TotalSales | number:'1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="sales.length === 0">No sales data available.</div>
+    <div class="total-earnings">
+      <strong>Total Earnings:</strong> ₹{{ totalEarnings | number:'1.2-2' }}
+    </div>
+  </div>
+</div>

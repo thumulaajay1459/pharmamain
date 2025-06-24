@@ -1,0 +1,46 @@
+.sold-list-container {
+  margin-top: 2rem;
+  background: #f8fafc;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(56, 142, 60, 0.08);
+  padding: 2rem;
+}
+
+.sold-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(56, 142, 60, 0.08);
+  margin-top: 1rem;
+  overflow: hidden;
+}
+
+.sold-table th, .sold-table td {
+  padding: 0.75rem 1.2rem;
+  text-align: left;
+}
+
+.sold-table th {
+  background: #388e3c;
+  color: #fff;
+  font-weight: 600;
+}
+
+.sold-table tr {
+  background: #e8f5e9;
+}
+
+.sold-table tr:hover {
+  background: #c8e6c9;
+}
+
+.sold-table td {
+  font-size: 1.05rem;
+  color: #333;
+}
+
+.error {
+  color: #d32f2f;
+  margin-top: 1rem;
+}

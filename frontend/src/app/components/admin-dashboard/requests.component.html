@@ -1,0 +1,27 @@
+<div class="requests-container">
+  <h2>Doctor Drug Requests</h2>
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="!loading && !error">
+    <div class="requests-section">
+      <h3>Accepted Requests</h3>
+      <div *ngFor="let req of acceptedRequests" class="item-box">
+        <p><b>Doctor:</b> {{ req.doctor?.name || req.doctor?.username || req.doctor?.id || req.Doctor || 'Unknown' }}</p>
+        <p><b>Medicine:</b> {{ req.medicineName || req.MedicineName }}</p>
+        <p><b>Quantity:</b> {{ req.quantity || req.Quantity }}</p>
+        <p><b>Status:</b> {{ req.status || req.Status }}</p>
+      </div>
+      <div *ngIf="acceptedRequests.length === 0">No accepted requests.</div>
+    </div>
+    <div class="requests-section">
+      <h3>Pending Requests</h3>
+      <div *ngFor="let req of pendingRequests" class="item-box">
+        <p><b>Doctor:</b> {{ req.doctor?.name || req.doctor?.username || req.doctor?.id || req.Doctor || 'Unknown' }}</p>
+        <p><b>Medicine:</b> {{ req.medicineName || req.MedicineName }}</p>
+        <p><b>Quantity:</b> {{ req.quantity || req.Quantity }}</p>
+        <p><b>Status:</b> {{ req.status || req.Status }}</p>
+      </div>
+      <div *ngIf="pendingRequests.length === 0">No pending requests.</div>
+    </div>
+  </div>
+</div>

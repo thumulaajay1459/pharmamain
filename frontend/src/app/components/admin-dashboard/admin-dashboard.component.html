@@ -1,0 +1,114 @@
+<div *ngIf="showDashboard" class="dashboard-container">
+  <h2>Admin Dashboard</h2>
+  <p>Welcome, Admin! Here you can manage users, view reports, and oversee the pharmacy system.</p>
+
+  <div *ngIf="loadingExpired" class="loading">Loading expired drugs...</div>
+  <div *ngIf="expiredError" class="error">{{ expiredError }}</div>
+  <div *ngIf="!loadingExpired && expiredDrugs.length > 0" class="expired-drugs-section">
+    <h3>Expired Drugs</h3>
+    <table class="expired-drugs-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Manufacturer</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Expiry Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let drug of expiredDrugs">
+          <td>{{ drug.name }}</td>
+          <td>{{ drug.manufacturer }}</td>
+          <td>{{ drug.quantity }}</td>
+          <td>₹{{ drug.price | number:'1.2-2' }}</td>
+          <td>{{ drug.expiryDate | date:'yyyy-MM-dd' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="dashboard-boxes">
+    <div class="dashboard-box" (click)="goToDoctors()">
+      <h3>View Registered Doctors</h3>
+      <p>See all registered doctors, including their name, email, and ID.</p>
+    </div>
+    <div class="dashboard-box" (click)="goToRegisterDoctor()">
+      <h3>Register New Doctor</h3>
+      <p>Add a new doctor to the system</p>
+    </div>
+    <div class="dashboard-box" (click)="goToSuppliers()">
+      <h3>View Registered Suppliers</h3>
+      <p>See all registered suppliers</p>
+    </div>
+    <div class="dashboard-box" (click)="goToRequests()">
+      <h3>Doctor Drug Requests</h3>
+      <p>Requests raised by doctors for new drugs</p>
+    </div>
+    <div class="dashboard-box" (click)="goToDoctorOrdersSummary()">
+      <h3>Doctor Orders Summary</h3>
+      <p>View total orders and details placed by every doctor</p>
+    </div>
+    <div class="dashboard-box" (click)="goToRegisterSupplier()">
+      <h3>Register New Supplier</h3>
+      <p>Add a new supplier to the system</p>
+    </div>
+    <div class="dashboard-box" (click)="onShowApprovals()">
+      <h3>Admin Approvals</h3>
+      <p>Approve new doctor and supplier registrations</p>
+    </div>
+  </div>
+
+  <div class="available-drugs-section">
+    <h3>All Available Drugs</h3>
+    <div *ngIf="loadingDrugs" class="loading">Loading available drugs...</div>
+    <div *ngIf="drugsError" class="error">{{ drugsError }}</div>
+    <table *ngIf="!loadingDrugs && allDrugs.length > 0" class="available-drugs-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Supplier</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          
+          <th>Expiry Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let drug of allDrugs">
+          <td>{{ drug.name }}</td>
+          <td>{{ drug.manufacturer }}</td>
+          <td>{{ drug.quantity }}</td>
+          <td>₹{{ drug.price | number:'1.2-2' }}</td>
+          <td>{{ drug.expiryDate | date:'yyyy-MM-dd' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="showApprovals" class="approvals-modal">
+    <div class="approvals-list-container">
+      <h3>Pending Doctor/Supplier Approvals</h3>
+      <button class="close-btn" (click)="showApprovals = false">&times;</button>
+      <div *ngIf="loadingApprovals" class="loading">Loading pending approvals...</div>
+      <div *ngIf="approvalsError" class="error">{{ approvalsError }}</div>
+      <table *ngIf="!loadingApprovals && pendingApprovals.length > 0" class="approvals-table vibrant-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of pendingApprovals">
+            <td>{{ user.Username || user.username }}</td>
+            <td>{{ user.Role || user.role }}</td>
+            <td><button class="approve-btn" (click)="approveUser(user.Id || user.id)">Approve</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="!loadingApprovals && pendingApprovals.length === 0" class="no-approvals">No pending approvals.</div>
+    </div>
+  </div>
+</div>

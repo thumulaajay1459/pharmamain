@@ -1,0 +1,28 @@
+<div class="list-container">
+  <h2>Registered Suppliers</h2>
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="!loading && !error">
+    <table *ngIf="suppliers.length > 0" class="doctors-table">
+      <thead>
+        <tr>
+          <th>SN</th>
+          <th>Email</th>
+          <th>Username</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let supplier of suppliers; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ supplier.contactEmail }}</td>
+          <td>{{ supplier.username }}</td>
+          <td>
+            <button (click)="removeSupplier(supplier.id, i)" class="remove-btn">Remove</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="suppliers.length === 0">No suppliers found.</div>
+  </div>
+</div>

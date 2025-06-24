@@ -1,0 +1,36 @@
+<div class="sales-container">
+  <h2>Total Sales</h2>
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="!loading && !error">
+    <div class="sales-box">
+      <p><b>Total Sales:</b> ₹{{ totalSales | number:'1.2-2' }}</p>
+      <p><b>Profit (10%):</b> ₹{{ profit | number:'1.2-2' }}</p>
+    </div>
+    <table class="sales-table" *ngIf="salesList.length > 0">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Drug Name</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Total Price</th>
+          <th>Ordered By</th>
+          <th>Order Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sale of salesList">
+          <td>{{ sale.OrderID }}</td>
+          <td>{{ sale.DrugName }}</td>
+          <td>{{ sale.Quantity }}</td>
+          <td>₹{{ sale.UnitPrice | number:'1.2-2' }}</td>
+          <td>₹{{ sale.TotalPrice | number:'1.2-2' }}</td>
+          <td>{{ sale.OrderedBy }}</td>
+          <td>{{ sale.OrderDate | date:'yyyy-MM-dd' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="salesList.length === 0" class="no-sales">No sales data available.</div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="orders-list-container">
+  <div *ngIf="orders.length === 0" class="no-orders-message">
+    <h2 style="margin-top:2.5rem;">My Orders</h2>
+    <p>No orders placed yet.</p>
+  </div>
+  <div *ngIf="orders.length > 0">
+    <h2 style="margin-top:2.5rem;">My Orders</h2>
+    <div *ngFor="let order of orders" class="order-box">
+      <div class="order-header">
+        <span>Order #{{ order.id }}</span>
+        <span>{{ order.date | date:'medium' }}</span>
+        <span class="order-total">Total: ₹{{ order.total | number:'1.2-2' }}</span>
+      </div>
+      <ul class="order-items">
+        <li *ngFor="let item of order.items" class="order-item-box">
+          <div class="order-item-title">{{ item.name }}</div>
+          <div class="order-item-details">
+            <span>Manufacturer: {{ item.manufacturer || 'Unknown' }}</span>
+            <span>Price: ₹{{ item.price | number:'1.2-2' }}</span>
+            <span>Quantity: {{ item.orderQuantity }}</span>
+            <span>Subtotal: ₹{{ item.price * item.orderQuantity | number:'1.2-2' }}</span>
+            <span>Expiry: {{ item.expiryDate ? (item.expiryDate | date:'yyyy-MM-dd') : 'N/A' }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+.orders-summary-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  padding: 2rem;
+}
+.summary-table, .orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+.summary-table th, .summary-table td, .orders-table th, .orders-table td {
+  padding: 0.7rem 1rem;
+  border: 1px solid #e0e0e0;
+  text-align: left;
+}
+.summary-table th, .orders-table th {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 600;
+}
+.summary-table tr:nth-child(even), .orders-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+.error {
+  color: #c62828;
+  margin-bottom: 1rem;
+}
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal {
+  background: #fff;
+  border-radius: 8px;
+  padding: 2rem;
+  min-width: 700px;
+  max-width: 90vw;
+  box-shadow: 0 4px 24px rgba(25, 118, 210, 0.15);
+  position: relative;
+}
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}

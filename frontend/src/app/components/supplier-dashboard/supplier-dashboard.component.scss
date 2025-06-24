@@ -1,0 +1,66 @@
+.dashboard-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h2 {
+  color: #1976d2;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.welcome-text {
+  color: #455a64;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.action-card {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  i {
+    font-size: 3rem;
+    color: #1976d2;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    color: #1976d2;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    color: #607d8b;
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .action-card {
+    margin-bottom: 1rem;
+  }
+}

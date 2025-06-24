@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <div class="nav-title">Pharmacy Management System</div>
+  <ul class="nav-links">
+    <li *ngIf="role === 'admin'"><a routerLink="/admin-dashboard" routerLinkActive="active">Admin Dashboard</a></li>
+    <li *ngIf="role === 'doctor'"><a routerLink="/doctor-dashboard" routerLinkActive="active">Doctor Dashboard</a></li>
+    <ng-container *ngIf="role === 'supplier'">
+      <li><a routerLink="/supplier-dashboard" routerLinkActive="active">Supplier Dashboard</a></li>
+    </ng-container>
+    <li *ngIf="role === 'doctor'">
+      <a (click)="goToCart()" class="cart-btn" style="margin-right: 1rem; cursor:pointer;">
+        🛒 Cart
+      </a>
+    </li>
+    <li><button class="logout-btn" (click)="logout()">Logout</button></li>
+  </ul>
+</nav>

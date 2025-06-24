@@ -1,0 +1,28 @@
+<div class="sold-list-container">
+  <h3>Sold Drugs</h3>
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <table *ngIf="!loading && soldDrugs.length > 0" class="sold-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Manufacturer</th>
+        <th>Price</th>
+        <th>Quantity Sold</th>
+        <th>Total Price</th>
+        <th>Expiry Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let drug of soldDrugs">
+        <td>{{ drug.Name }}</td>
+        <td>{{ drug.Manufacturer }}</td>
+        <td>₹{{ drug.Price | number:'1.2-2' }}</td>
+        <td>{{ drug.Quantity }}</td>
+        <td>₹{{ drug.TotalPrice | number:'1.2-2' }}</td>
+        <td>{{ drug.ExpiryDate | date:'yyyy-MM-dd' }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && soldDrugs.length === 0">No drugs sold yet.</div>
+</div>

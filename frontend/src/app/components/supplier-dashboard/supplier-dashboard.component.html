@@ -1,0 +1,23 @@
+<div *ngIf="showDashboard" class="dashboard-container">
+  <h2>Supplier Dashboard</h2>
+  <p class="welcome-text">Welcome to your dashboard! Here you can manage your drug inventory and handle orders.</p>
+
+  <div *ngIf="showOrders" class="orders-section">
+    <app-supplier-orders></app-supplier-orders>
+  </div>
+
+  <div class="dashboard-actions">
+    <div class="action-card" (click)="goToDrugManagement()">
+      <i class="material-icons">medication</i>
+      <h3>Manage Drugs</h3>
+      <p>Add, remove, or update your drug inventory</p>
+    </div>
+    <div class="action-card" (click)="goToDrugRequests()">
+      <i class="material-icons">medical_services</i>
+      <h3>Doctor Drug Requests</h3>
+      <p>View and accept new drug requests from doctors</p>
+    </div>
+  </div>
+
+  <!-- <app-supplier-sold-list></app-supplier-sold-list> -->
+</div>

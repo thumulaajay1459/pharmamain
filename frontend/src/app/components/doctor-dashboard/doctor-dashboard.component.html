@@ -1,0 +1,92 @@
+<div *ngIf="showDashboard" class="dashboard-container">
+  <h2>Doctor Dashboard</h2>
+  <p class="welcome-text">Welcome to your dashboard! Here you can request medicines, view your orders, and see your stats.</p>
+
+  <div class="drugs-list-section">
+    <h2 style="margin-top:1.5rem;">Available Drugs</h2>
+    <div *ngIf="loading">Loading drugs...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    <div class="table-container">
+      <table *ngIf="!loading && !error && drugs.length > 0" class="drugs-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Manufacturer</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Expiry Date</th>
+            <th>Add to Cart</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let drug of drugs">
+            <td>{{ drug.name }}</td>
+            <td>{{ drug.manufacturer || 'Unknown' }}</td>
+            <td>{{ drug.quantity }}</td>
+            <td>₹{{ drug.price | number:'1.2-2' }}</td>
+            <td>
+              <span class="expiry-box">{{ drug.expiryDate ? (drug.expiryDate | date:'yyyy-MM-dd') : 'N/A' }}</span>
+            </td>
+            <td>
+              <button (click)="showQuantityInput(drug)" [disabled]="isInCart(drug.id)">Add</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="!loading && !error && drugs.length === 0">No drugs available.</div>
+    </div>
+  </div>
+
+  <div class="medicine-requests-section">
+    <h2>My Medicine Requests</h2>
+    <div *ngIf="loadingRequests">Loading your medicine requests...</div>
+    <div *ngIf="requestsError" class="error">{{ requestsError }}</div>
+    <table *ngIf="!loadingRequests && medicineRequests.length > 0" class="requests-table">
+      <thead>
+        <tr>
+          <th>Medicine Name</th>
+          <th>Quantity</th>
+          <th>Status</th>
+          <th>Requested At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let req of medicineRequests">
+          <td>{{ req.medicineName }}</td>
+          <td>{{ req.quantity }}</td>
+          <td>{{ req.status }}</td>
+          <td>{{ req.requestedAt | date:'yyyy-MM-dd' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!loadingRequests && medicineRequests.length === 0">No medicine requests found.</div>
+  </div>
+
+  <div class="dashboard-actions">
+    <div class="action-card" (click)="goToRequestMedicine()">
+      <i class="material-icons">medical_services</i>
+      <h3>Request Medicine</h3>
+      <p>Request new medicines from suppliers</p>
+    </div>
+    <div class="action-card" (click)="goToMyOrders()">
+      <i class="material-icons">receipt_long</i>
+      <h3>My Orders</h3>
+      <p>View and manage your medicine orders</p>
+    </div>
+  </div>
+
+  <!-- User-friendly quantity input modal -->
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+      <h3>Add to Cart</h3>
+      <p><b>{{ selectedDrug?.name }}</b> (Available: {{ selectedDrug?.quantity }})</p>
+      <label for="qtyInput">Quantity:</label>
+      <input id="qtyInput" type="number" min="1" [max]="selectedDrug?.quantity" [(ngModel)]="modalQuantity" />
+      <div class="modal-actions">
+        <button (click)="confirmAddToCart()">Add</button>
+        <button (click)="closeModal()">Cancel</button>
+      </div>
+      <div *ngIf="modalError" class="modal-error">{{ modalError }}</div>
+    </div>
+  </div>
+</div>

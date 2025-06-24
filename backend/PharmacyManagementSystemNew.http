@@ -1,0 +1,6 @@
+@PharmacyManagementSystemNew_HostAddress = http://localhost:5286
+
+GET {{PharmacyManagementSystemNew_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

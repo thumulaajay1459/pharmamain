@@ -1,0 +1,28 @@
+<div class="orders-container">
+  <h2>Sold Drugs (Orders)</h2>
+  <div *ngIf="loading">Loading sold drugs...</div>
+  <div *ngIf="error">{{ error }}</div>
+  <div *ngIf="!loading && !error">
+    <table *ngIf="orderDetails.length > 0" style="background: #fff; color: #222; border: 1px solid #ccc; width: 100%;">
+      <thead>
+        <tr style="background: #f5f5f5; color: #222;">
+          <th>Drug Name</th>
+          <th>Doctor</th>
+          <th>Quantity</th>
+          <th>Cost (₹)</th>
+          <th>Order Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orderDetails">
+          <td>{{ order.DrugName }}</td>
+          <td>{{ order.DoctorName }}</td>
+          <td>{{ order.Quantity }}</td>
+          <td>₹{{ order.CostPrice | number:'1.2-2' }}</td>
+          <td>{{ order.OrderDate | date:'yyyy-MM-dd HH:mm' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="orderDetails.length === 0">No sold drugs found.</div>
+  </div>
+</div>
